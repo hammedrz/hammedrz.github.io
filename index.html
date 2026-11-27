@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hamed Rezaie</title>
+  <meta name="description" content="Hamed Rezaie: a medical student in Tehran who codes. Linux, AI and medical AI, founder of Medalak, and a lot of small tools built for himself.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hamed Rezaie · hamed's desktop">
+  <meta property="og:description" content="Med student who codes. Linux, AI, medical AI and Medalak, served as a GNOME-style desktop in your browser.">
+  <meta property="og:url" content="https://hammedrz.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Vazirmatn:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // apply saved theme + wallpaper before first paint
+    try {
+      var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body data-wall="scrubs">
+  <div id="desktop" aria-hidden="true"></div>
+
+  <header id="panel">
+    <button class="panel-btn" id="activities" aria-label="Activities: open the app grid" aria-expanded="false">
+      <span class="ws" aria-hidden="true"><i></i><i></i><i></i></span><span class="label">Activities</span>
+    </button>
+    <div id="clock" aria-live="off"></div>
+    <button class="panel-btn" id="tray" aria-label="Quick settings" aria-expanded="false" aria-controls="quick"></button>
+  </header>
+
+  <main id="windows" aria-label="Open windows"></main>
+
+  <nav id="dock" aria-label="Dock"></nav>
+
+  <section id="overview" aria-label="Activities overview" aria-hidden="true">
+    <input id="search" type="search" placeholder="Type to search apps" autocomplete="off" aria-label="Search apps">
+    <div class="app-grid" id="app-grid"></div>
+  </section>
+
+  <div class="popover" id="quick" role="dialog" aria-label="Quick settings"></div>
+  <div class="popover" id="ctx" role="menu" aria-label="Desktop menu"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <div id="boot"><div class="logo"><span>hamed's desktop</span><div class="spin"></div></div></div>
+
+  <noscript>
+    <style>#boot, #dock, #panel, #overview { display: none } body { overflow: auto; background: #0d1117; color: #e6edf3; user-select: text } .ns { max-width: 680px; margin: 40px auto; padding: 0 16px; font: 16px/1.6 system-ui, sans-serif } .ns a { color: #7ee0c3 }</style>
+    <div class="ns">
+      <h1>Hamed Rezaie</h1>
+      <p>Medical student in Tehran who codes. I work on Linux tools, AI and medical AI, and I run my small startup <a href="https://medalak.ir">Medalak</a>, which uses AI to fact-check health claims against PubMed.</p>
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="https://github.com/hammedrz/v-touchpad">v-touchpad</a>: on-screen touchpad for Linux touchscreens</li>
+        <li><a href="https://github.com/hammedrz/inferssd-studio">inferssd-studio</a>: GNOME app to chat with and serve MoE models from SSD</li>
+        <li><a href="https://github.com/hammedrz/url2tg">url2tg</a>: URL to Telegram uploader, up to 2 GB</li>
+        <li><a href="https://github.com/hammedrz/quicklaunch-ai">quicklaunch-ai</a>: Spotlight-style AI launcher for Windows</li>
+        <li><a href="https://github.com/hammedrz/ournotes-server">ournotes-server</a>: self-hosted sync server for ournotes</li>
+      </ul>
+      <p><a href="https://github.com/hammedrz">GitHub</a> · <a href="https://hamedrz.ir">hamedrz.ir</a> · <a href="mailto:hamedrez04@gmail.com">hamedrez04@gmail.com</a></p>
+    </div>
+  </noscript>
+
+  <script src="assets/art.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
