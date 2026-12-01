@@ -1,13 +1,11 @@
 # hammedrz.github.io
 
-My personal site, built as a little GNOME-style desktop that runs in the browser: draggable windows, a dock, an Activities overview and a terminal that answers `neofetch`.
+My personal site: a GNOME-style desktop in the browser. Live at **https://hammedrz.github.io**
 
-Live at **https://hammedrz.github.io**
-
-Plain HTML, CSS and JavaScript. No frameworks, no build step, no trackers. Open `index.html`, or serve the folder with any static server:
+Plain HTML, CSS and JS, no build step. Serve it with:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Deep links open a window directly: `/#projects`, `/#medalak`, `/#terminal`, `/#contact`.
+Deep links: `/#projects`, `/#medalak`, `/#terminal`, `/#contact`.

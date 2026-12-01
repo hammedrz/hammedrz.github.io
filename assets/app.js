@@ -20,34 +20,41 @@
     {
       name: "v-touchpad", lang: "Python",
       short: "On-screen touchpad for Linux",
-      desc: "A floating touchpad for Linux touchscreens and 2-in-1s, for when the keyboard cover is off and a precise pointer beats a fingertip. Your fingers go to a virtual uinput touchpad, so the desktop treats it like real hardware: acceleration, tap to click, two-finger scroll, pinch and three-finger swipes.",
+      desc: "A floating touchpad for Linux touchscreens and 2-in-1s. It drives a virtual uinput device, so tap to click, scrolling and gestures work like real hardware.",
       stack: ["Python", "PySide6", "uinput", "GNOME", "Wayland"],
       shot: { dark: RAW("v-touchpad", "docs/screenshot-dark.png"), light: RAW("v-touchpad", "docs/screenshot-light.png") },
     },
     {
       name: "inferssd-studio", lang: "Python",
-      short: "Run big MoE models from SSD",
-      desc: "A small GNOME app for InferSSD: load a mixture-of-experts model whose experts stay on your SSD, chat with it, and serve it to other apps over an OpenAI-compatible API. Unofficial, built for my own machine first.",
+      short: "MoE models from SSD",
+      desc: "A GNOME app for InferSSD: chat with mixture-of-experts models whose experts stay on your SSD, and serve them over an OpenAI-compatible API.",
       stack: ["Python", "GTK4", "libadwaita", "llama.cpp", "LLMs"],
       shot: { dark: RAW("inferssd-studio", "docs/chat.png") },
     },
     {
       name: "url2tg", lang: "Python",
       short: "Any URL straight to Telegram",
-      desc: "A CLI that downloads files and videos from links and delivers them to Telegram: Bot API for small files, an MTProto userbot for single intact uploads up to 2 GB, with polite anti-flood pacing.",
+      desc: "A CLI that sends files and videos from any link to Telegram, up to 2 GB per upload.",
       stack: ["Python", "Telethon", "Bot API", "CLI"],
     },
     {
       name: "quicklaunch-ai", lang: "Python",
-      short: "Spotlight-style AI launcher",
-      desc: "A floating, keyboard-first AI launcher for Windows. Gemini or any OpenAI-compatible provider (including local Ollama and LM Studio), an agent mode with tool calls, and a system-tray provider switcher.",
+      short: "AI launcher for Windows",
+      desc: "A keyboard-first AI launcher for Windows. Works with Gemini, OpenAI-compatible APIs and local models, with an agent mode.",
       stack: ["Python", "PySide6", "Gemini", "OpenAI API", "Agents"],
       shot: { dark: RAW("quicklaunch-ai", "assets/screenshot.png") },
     },
     {
+      name: "ournotes", lang: "Kotlin",
+      short: "Android notes with a widget",
+      desc: "A notes app for two people with a home-screen widget. Notes stay on the phone unless you sync them through ournotes-server.",
+      stack: ["Kotlin", "Jetpack Compose", "Room", "Retrofit", "Android"],
+      shot: { dark: RAW("ournotes", "app/src/test/screenshots/note_list_dark.png"), light: RAW("ournotes", "app/src/test/screenshots/note_list_light.png"), phone: true },
+    },
+    {
       name: "ournotes-server", lang: "TypeScript",
       short: "Self-hosted notes sync",
-      desc: "A lightweight sync server for the ournotes Android app: one Docker container, SQLite in WAL mode, last-write-wins merging with tombstones, and Quick-Pair QR codes so two phones pair in a single scan.",
+      desc: "A sync server for the ournotes Android app in one Docker container. Phones pair by scanning a QR code.",
       stack: ["Docker", "SQLite", "Node.js", "Self-hosting"],
     },
   ];
@@ -391,18 +398,16 @@
           <div class="muted">Medical student who codes · Tehran, Iran</div>
           <div class="chips" style="justify-content:center;margin-top:10px">
             <span class="chip accent">Linux</span><span class="chip accent">AI</span><span class="chip accent">Medical AI</span>
-            <span class="chip">Docker</span><span class="chip">Self-hosting</span><span class="chip">Python</span>
+            <span class="chip">Python</span><span class="chip">Docker</span>
           </div>
         </div>
-        <p class="about-bio">I live where medicine meets software. Between classes and wards I build medical-AI and LLM tools,
-          plus a pile of small Linux utilities I make for myself first and share when they turn out useful.
-          Nearly everything I run lives in a Docker container on a server I manage myself.</p>
+        <p class="about-bio">I build medical-AI and LLM tools, and small Linux apps I need myself.</p>
         <div class="group-title">Right now</div>
         <div class="boxed">
-          ${rowLink({ onClick: "open:medalak", icon: I.pulse, title: "Building Medalak", sub: "AI fact-checking for health claims, in Persian" })}
-          ${rowLink({ onClick: "open:files", icon: I.code, title: "Hacking on", sub: "Linux tools, GNOME apps and local LLMs" })}
-          ${rowLink({ onClick: "open:terminal", icon: I.term, title: "Stack", sub: "Python · Django · PySide6 · PyTorch · TensorFlow · Hugging Face · LangChain · vLLM" })}
-          ${rowLink({ icon: I.box, title: "Runs on", sub: "<code>docker compose up -d</code>, for everything", chev: false })}
+          ${rowLink({ onClick: "open:medalak", icon: I.pulse, title: "Building Medalak", sub: "Health fact-checks in Persian" })}
+          ${rowLink({ onClick: "open:files", icon: I.code, title: "Hacking on", sub: "Linux apps and local LLMs" })}
+          ${rowLink({ onClick: "open:terminal", icon: I.term, title: "Stack", sub: "Python · Django · PyTorch · Hugging Face" })}
+          ${rowLink({ icon: I.box, title: "Models", sub: "CNNs · ViT · LLMs · embeddings", chev: false })}
         </div>
         <div class="btns" style="justify-content:center;margin-top:20px">
           <a class="btn suggested" ${ext(ME.github)}>${I.gh} GitHub</a>
@@ -479,7 +484,7 @@
       const shot = p.shot && (isDark() ? p.shot.dark : p.shot.light || p.shot.dark);
       main.innerHTML = `
         <article class="detail">
-          ${shot ? `<img class="detail-shot" src="${shot}" alt="Screenshot of ${p.name}" loading="lazy">` : ""}
+          ${shot ? `<img class="detail-shot${p.shot.phone ? " phone" : ""}" src="${shot}" alt="Screenshot of ${p.name}" loading="lazy">` : ""}
           <h2>${p.name}</h2>
           <div class="meta" id="meta"><span>${I.code} ${p.lang}</span></div>
           <p>${esc(p.desc)}</p>
@@ -510,23 +515,20 @@
       <div class="ml-hero">
         <div class="fa" lang="fa" dir="rtl">مداَلَک</div>
         <div style="font-weight:700;margin-top:4px">Medalak · <span lang="fa" dir="rtl">راستی‌آزمایی هوشمند پزشکی</span></div>
-        <p>Health rumours spread fast in Persian group chats. Medalak checks them: send a claim as text, an image, a video or a voice note,
-          and get a verdict backed by PubMed research, usually in under a minute.</p>
+        <p>Send a health claim as text, image, video or voice. Get a verdict backed by PubMed in about a minute.</p>
         <div class="btns">
           <a class="btn suggested" ${ext(ME.medalak)}>${I.globe} Open medalak.ir</a>
           <a class="btn" ${ext(ME.bot)}>${I.send} @medalak_bot on Telegram</a>
         </div>
       </div>
       <div class="pad">
-        <div class="group-title" style="margin-top:0">From a suspicious message to a sourced answer</div>
+        <div class="group-title" style="margin-top:0">How it works</div>
         <ol class="steps">
-          <li><div><b>Receive the claim</b><span>Text, image, video or voice. Medalak finds the medical claim inside it.</span></div></li>
-          <li><div><b>Extract the key terms</b><span>The claim becomes standard scientific search terms.</span></div></li>
-          <li><div><b>Search PubMed</b><span>Relevant studies are pulled from millions of indexed papers.</span></div></li>
-          <li><div><b>Weigh the evidence</b><span>AI lines up the findings and judges how strong the evidence is.</span></div></li>
-          <li><div><b>Verdict with sources</b><span>A clear answer with a short scientific explanation and references.</span></div></li>
+          <li><div><b>Find the claim</b></div></li>
+          <li><div><b>Search PubMed</b></div></li>
+          <li><div><b>Weigh the evidence</b></div></li>
+          <li><div><b>Reply with a verdict and sources</b></div></li>
         </ol>
-        <p class="muted" style="margin:18px 4px 0;font-size:14px">My small startup: medicine on one side, LLMs and a Django backend on the other.</p>
       </div>`;
   }
 
@@ -536,7 +538,7 @@
         <div class="about-head" style="padding-top:0">
           ${APP_ICON.contact.replace("<svg", '<svg width="72" height="72"')}
           <h1 style="font-size:22px;margin-top:6px">Say hi</h1>
-          <div class="muted">Email is the best way to reach me.</div>
+          <div class="muted">Email works best.</div>
         </div>
         <div class="boxed" style="margin-top:20px">
           ${rowLink({ href: "mailto:" + ME.email, icon: I.mail, title: "Email", sub: esc(ME.email), external: false })}
@@ -546,7 +548,7 @@
           ${rowLink({ href: ME.github, icon: I.gh, title: "GitHub", sub: "@" + ME.login })}
           ${rowLink({ href: ME.medalak, icon: I.pulse, title: "Medalak", sub: "medalak.ir" })}
           ${rowLink({ href: ME.bot, icon: I.send, title: "Medalak bot", sub: "@medalak_bot on Telegram" })}
-          ${rowLink({ href: ME.site, icon: I.globe, title: "hamedrz.ir", sub: "my self-hosted corner" })}
+          ${rowLink({ href: ME.site, icon: I.globe, title: "hamedrz.ir", sub: "self-hosted" })}
         </div>
       </div>`;
     wireActs(body);
@@ -570,7 +572,7 @@
           </div>
           <div class="group-title">About this desktop</div>
           <div class="boxed">
-            ${rowLink({ icon: I.code, title: "Hand-written HTML, CSS and JavaScript", sub: "No frameworks, no build step, no trackers.", chev: false })}
+            ${rowLink({ icon: I.code, title: "Plain HTML, CSS and JS", sub: "No frameworks, no trackers", chev: false })}
             ${rowLink({ href: ME.source, icon: I.gh, title: "Source code", sub: "hammedrz/hammedrz.github.io" })}
           </div>
         </div>`;
@@ -585,16 +587,13 @@
   const INFO = [
     ["OS", "Med student who codes"],
     ["Host", "Tehran, Iran"],
-    ["Kernel", "Linux · GNOME on Wayland"],
-    ["Startup", '<span class="t-acc">Medalak</span> · AI fact-checks for health claims'],
-    ["Focus", "Linux · AI · Medical AI · tools for me"],
+    ["Kernel", "Linux · GNOME"],
+    ["Startup", '<span class="t-acc">Medalak</span> · health fact-checks'],
     ["Lang", '<span class="t-acc">Python</span> <span class="t-dim">(a lot of it)</span>'],
-    ["Frameworks", "Django · PySide6 / Qt"],
-    ["AI / ML", "PyTorch · TensorFlow · Hugging Face"],
-    ["LLMs", "LangChain · vLLM · local models · APIs"],
-    ["Runtime", '<span class="t-acc">docker compose up -d</span> <span class="t-dim"># for everything</span>'],
-    ["Infra", "Linux servers · PostgreSQL · SQLite · CI"],
-    ["Shell", "zsh"],
+    ["AI / ML", "PyTorch · Hugging Face · vLLM"],
+    ["Models", "CNNs · ViT · LLMs · embeddings"],
+    ["Runtime", '<span class="t-acc">docker compose up -d</span>'],
+    ["Memory", "anatomy flashcards + man pages"],
   ];
 
   function neofetchHTML() {
@@ -630,29 +629,23 @@
 
     const C = {
       help: [() => print(
-        "Things you can type:\n" +
-        [["neofetch", "who I am, terminal style"], ["whoami", "the short version"], ["about", "the longer version"],
-          ["projects", "list my projects (or: open projects)"], ["medalak", "my startup"], ["docker ps", "what's running on my servers"],
-          ["contact", "how to reach me"], ["open <app>", "about, projects, medalak, contact, settings"],
-          ["theme <light|dark|system>", "switch the style"], ["wallpaper <scrubs|night|paper>", "change the background"],
-          ["clear", "clean the screen"], ["exit", "close the terminal"]]
+        "Commands:\n" +
+        [["neofetch", "who I am"], ["projects", "my projects"], ["medalak", "my startup"], ["docker ps", "my servers"],
+          ["contact", "reach me"], ["open <app>", "about, projects, medalak, contact, settings"],
+          ["theme <light|dark|system>", "switch style"], ["wallpaper <scrubs|night|paper>", "switch background"],
+          ["clear", "clear screen"], ["exit", "close"]]
           .map(([c, d]) => `  <span class="t-acc">${esc(c.padEnd(30))}</span>${d}`).join("\n")
       ), "show this help"],
       neofetch: [() => print(neofetchHTML())],
-      whoami: [() => print("hamed: a medical student in Tehran who codes. Linux, AI, medical AI, and Medalak.")],
-      about: [() => print(
-        "I live where medicine meets software. Between classes and wards I build medical-AI and\n" +
-        "LLM tools, plus small Linux utilities I make for myself first and share when they turn\n" +
-        "out useful. Nearly everything I run lives in a Docker container on a server I manage.")],
+      whoami: [() => print("hamed: med student in Tehran who codes.")],
+      about: [() => print("I build medical-AI and LLM tools, and small Linux apps I need myself.")],
       projects: [() => {
         print(PROJECTS.map((p) => `  <span class="t-acc">${p.name.padEnd(17)}</span>${esc(p.short)}`).join("\n") +
           `\n  <span class="t-dim">more: </span><a ${ext(ME.github)}>github.com/${ME.login}</a>`);
       }],
       medalak: [() => print(
-        `<span class="t-key">Medalak</span> (مداَلَک): AI fact-checking for health claims, in Persian.\n` +
-        `Send a claim to the site or the Telegram bot; it searches PubMed, weighs the evidence\n` +
-        `and answers with a verdict and sources. <a ${ext(ME.medalak)}>medalak.ir</a> · <a ${ext(ME.bot)}>@medalak_bot</a>\n` +
-        `<span class="t-dim">tip: </span>open medalak`)],
+        `<span class="t-key">Medalak</span>: health fact-checks in Persian, backed by PubMed.\n` +
+        `<a ${ext(ME.medalak)}>medalak.ir</a> · <a ${ext(ME.bot)}>@medalak_bot</a>`)],
       contact: [() => print(
         `email     <a href="mailto:${ME.email}">${ME.email}</a>\n` +
         `github    <a ${ext(ME.github)}>@${ME.login}</a>\n` +
@@ -745,7 +738,7 @@
     });
     w.onFocus = () => !isMobile() && setTimeout(() => input.focus({ preventScroll: true }), 0);
 
-    print(`<span class="t-dim">hamed's desktop · GNU/Linux · tty1</span>\nWelcome! Type <span class="t-acc">help</span> to see what I can do, or tap one:`);
+    print(`<span class="t-dim">hamed's desktop · GNU/Linux · tty1</span>\nType <span class="t-acc">help</span>, or tap one:`);
     out.insertAdjacentHTML("beforeend", `<div class="term-suggest">${["neofetch", "projects", "docker ps", "medalak", "contact", "help"]
       .map((c) => `<button type="button">${c}</button>`).join("")}</div>`);
     $$(".term-suggest button", out).forEach((b) => (b.onclick = () => { run(b.textContent); if (!isMobile()) input.focus(); }));
@@ -929,7 +922,7 @@
   setTimeout(() => {
     finishBoot();
     WM.open(startApp);
-    if (firstVisit) setTimeout(() => notify("Welcome to my desktop", "Drag windows around, or open the Terminal and type <b>neofetch</b>.", {
+    if (firstVisit) setTimeout(() => notify("Welcome", "Open the Terminal and type <b>neofetch</b>.", {
       icon: "terminal", onClick: () => WM.open("terminal"),
     }), 900);
   }, firstVisit ? 750 : 60);
