@@ -25,6 +25,19 @@
       shot: { dark: RAW("v-touchpad", "docs/screenshot-dark.png"), light: RAW("v-touchpad", "docs/screenshot-light.png") },
     },
     {
+      name: "surface-fan-control", lang: "JavaScript",
+      short: "Surface fan control for Linux",
+      desc: "Fan control for Microsoft Surface devices on Linux, from the GNOME top bar: presets, a custom curve or a fixed speed. Early, and tested on a Surface Pro 8.",
+      stack: ["JavaScript", "Python", "GNOME Shell", "linux-surface"],
+      shot: { dark: RAW("surface-fan-control", "docs/popup-simulated.png") },
+    },
+    {
+      name: "universal7880-lineage-24", lang: "Shell",
+      short: "Android 17 on a Galaxy A5 2017",
+      desc: "An unofficial alpha port of LineageOS 24 (Android 17) to the Samsung Galaxy A5 and A7 2017, on the phone's Linux 3.18 kernel. Builds on the universal7880 community project.",
+      stack: ["Android", "LineageOS", "Linux kernel", "Exynos 7880"],
+    },
+    {
       name: "inferssd-studio", lang: "Python",
       short: "MoE models from SSD",
       desc: "A GNOME app for InferSSD: chat with mixture-of-experts models whose experts stay on your SSD, and serve them over an OpenAI-compatible API.",
@@ -593,7 +606,6 @@
     ["AI / ML", "PyTorch · Hugging Face · vLLM"],
     ["Models", "CNNs · ViT · LLMs · embeddings"],
     ["Runtime", '<span class="t-acc">docker compose up -d</span>'],
-    ["Memory", "anatomy flashcards + man pages"],
   ];
 
   function neofetchHTML() {
@@ -640,7 +652,7 @@
       whoami: [() => print("hamed: med student in Tehran who codes.")],
       about: [() => print("I build medical-AI and LLM tools, and small Linux apps I need myself.")],
       projects: [() => {
-        print(PROJECTS.map((p) => `  <span class="t-acc">${p.name.padEnd(17)}</span>${esc(p.short)}`).join("\n") +
+        print(PROJECTS.map((p) => `  <span class="t-acc">${p.name.padEnd(26)}</span>${esc(p.short)}`).join("\n") +
           `\n  <span class="t-dim">more: </span><a ${ext(ME.github)}>github.com/${ME.login}</a>`);
       }],
       medalak: [() => print(
